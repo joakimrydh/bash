@@ -2,14 +2,6 @@
 # Source this file in .bashrc by adding
 # . ~/.bashrcpp
 
-# If some long running command should notify when it is done, add this-ish:
-# notify-send "Message here" --app-name="Command name here" --icon=stock_yes # More icons exist in /usr/share/icons
-
-# To include the workspace name:
-# WSN=$(wsn ??)
-# "do slow thing here"
-# notify-send "Message" --app-name="Done with command on workspace \"$WSN\"" --icon=stock_yes
-
 ## History file setup.
 # If in a tmux environment, save history per pane. Basic terminal window history is saved like normal in .bash_history
 
@@ -293,6 +285,38 @@ mvbak()
 wsn()
 {
     ~/.local/workspace_name.py "$@"
+}
+
+# If some long running command should notify when it is done, add this-ish:
+# notify-send "Message here" --app-name="Command name here" --icon=stock_yes # More icons exist in /usr/share/icons
+
+# To include the workspace name:
+# WSN=$(wsn "??")
+# "do slow thing here"
+# notify-send "Message" --app-name="Done with command on workspace \"$WSN\"" --icon=stock_yes
+
+# To make a click on the notification switch to the sending workspace, do:
+# WSN=$(wsn "??")
+# WSI=$(wsn "#")
+# "do slow thing here"
+# notify-action "Message" "Done with command on workspace \"$WSN\"" "$WSI"
+
+
+notify-action()
+{
+    # Call notify-send with click action to return to calling workspace.
+    # Needs 3 arguments, message, app-name and workspace index.
+    _notify()
+    {
+        user_action=$(notify-send "$1" --app-name="$2" --icon=stock_yes --action="default=x")
+        echo $user_action >> .notify.log
+        if [[ "$user_action" == "default" ]]; then
+            wmctrl -s $3
+        fi
+        
+    }
+
+    (_notify "$@" &)
 }
 
 getgerrithook()
