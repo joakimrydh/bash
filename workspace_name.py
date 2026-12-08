@@ -26,12 +26,14 @@ def get_workspace_index():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Show or set the workspace name')
-    parser.add_argument('workspace_name', help='New name to set for the current workspace. If "?"- shows the current workspace name.')
+    parser.add_argument('workspace_name', help='New name to set for the current workspace. "?[?]"- shows the current workspace name, "#" shows index.')
     args = parser.parse_args()
 
     if args.workspace_name == '?':
         print(f'Current workspace is named "{get_workspace_name()}"')
     elif args.workspace_name == '??':
         print(get_workspace_name())
+    elif args.workspace_name == '#':
+        print(get_workspace_index())
     else:
         set_workspace_name(args.workspace_name)
