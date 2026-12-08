@@ -2,7 +2,7 @@
 # Source this file in .bashrc by adding
 # . ~/.bashrcpp
 
-# If some long running command should npotify when it is done, add this-ish:
+# If some long running command should notify when it is done, add this-ish:
 # notify-send "Message here" --app-name="Command name here" --icon=stock_yes # More icons exist in /usr/share/icons
 
 # To include the workspace name:
@@ -163,6 +163,7 @@ devv ()
     if [ -f "$DEV_BASEPATH"/venvs/"$1"/bin/activate ]; then
         . "$DEV_BASEPATH"/venvs/"$1"/bin/activate
     fi
+    python3 -V
     dev "$1"
 }
 
@@ -183,6 +184,7 @@ mkdevv ()
     if [ "$1" ]; then
         python3 -m venv "$DEV_BASEPATH"/venvs/"$1" &&
         . "$DEV_BASEPATH"/venvs/"$1"/bin/activate &&
+        python3 -V
         mkdev "$1"
     else
         echo "Empty name supplied..."
