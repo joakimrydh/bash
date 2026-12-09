@@ -25,3 +25,5 @@ alias gcb='git checkout $1'
 # gnb(){ git checkout -b ${USER}/$1; } # With user in the branch name
 alias gcm='git checkout main'
 alias gcmpf='git checkout main; git pull; git fetch'
+
+alias gdt='git difftool'
