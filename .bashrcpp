@@ -3,9 +3,7 @@
 # . ~/.bashrcpp
 
 ## History file setup.
-# If in a tmux environment, save history per pane. Basic terminal window history is saved like normal in .bash_history
-
-# don't put duplicate lines or lines starting with space in the history.
+# Don't put duplicate lines or lines starting with space in the history.
 # See bash(1) for more options
 HISTCONTROL=ignoreboth
 
@@ -16,7 +14,8 @@ HISTFILESIZE=-1
 shopt -s histappend
 PROMPT_COMMAND+=("history -a")
 
-# Set tmux pane history etc if tmux is installed.
+# If in a tmux environment, save history per pane.
+Basic terminal window history is saved like normal in .bash_history
 if hash tmux >/dev/null 2>&1
 then
     TMUX_HISTDICT=$HOME/.history
@@ -45,8 +44,7 @@ then
     fi
     
     # Add tmuxs command with tab completion of existing sessions
-    tmuxs ()
-    {
+    tmuxs () {
         if [ -z "$1" ]; then
             tmux new-session -A -s init
         else
@@ -54,8 +52,7 @@ then
         fi
     }
     
-    _tmuxls()
-    {
+    _tmuxls() {
         local cur
         cur=${COMP_WORDS[COMP_CWORD]}
         COMPREPLY=($( compgen -W "$(tmux ls -F "#{session_name}")" -- $cur ) )
@@ -88,7 +85,6 @@ esac
 ## Improved colors. Blue folder names on black sucks.
 # Better colors than standard ubuntu
 if [ "$color_prompt" = yes ]; then
-    # PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
     PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;32m\]\w\[\033[00m\]\$ '
 else
     PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
@@ -98,15 +94,13 @@ LS_COLORS="$LS_COLORS:di=0;32:ow=40;36;01"
 unset color_prompt force_color_prompt
 
 # Make dir and cd into it
-mkcd ()
-{
+mkcd () {
   mkdir -p -- "$1" &&
      cd -P -- "$1"
 }
 
 # cd into a dir and run ls
-cl ()
-{
+cl () {
   if [ -z "$1" ]; then
     ls .
   else
@@ -116,8 +110,7 @@ cl ()
 }
 
 # cd into a dir and run ll
-cll ()
-{
+cll () {
   if [ -z "$1" ]; then
     ll .
   else
@@ -138,20 +131,17 @@ mkdir -p "$DEV_BASEPATH"/workspaces
 mkdir -p "$DEV_BASEPATH"/venvs
 
 # Select development environment
-devr ()
-{
+devr () {
     cd -P -- "$DEV_BASEPATH"/workspaces/"$1"
 }
-dev ()
-{
+dev () {
     devr "$1"
     if [ -f goto ]; then
         . goto
     fi
 }
 # Select development environment and python venv
-devv ()
-{
+devv () {
     if [ -f "$DEV_BASEPATH"/venvs/"$1"/bin/activate ]; then
         . "$DEV_BASEPATH"/venvs/"$1"/bin/activate
     fi
@@ -160,8 +150,7 @@ devv ()
 }
 
 # Create development environment
-mkdev ()
-{
+mkdev () {
     if [ "$1" ]; then
         mkdir "$DEV_BASEPATH"/workspaces/"$1" &&
         cd -P -- "$DEV_BASEPATH"/workspaces/"$1"
@@ -171,8 +160,7 @@ mkdev ()
 }
 
 # Create development environment and python venv
-mkdevv ()
-{
+mkdevv () {
     if [ "$1" ]; then
         python3 -m venv "$DEV_BASEPATH"/venvs/"$1" &&
         . "$DEV_BASEPATH"/venvs/"$1"/bin/activate &&
@@ -184,8 +172,7 @@ mkdevv ()
 }
 
 # Remove development environment
-rmdev ()
-{
+rmdev () {
     cd "$DEV_BASEPATH"/workspaces
     if [ -d "$DEV_BASEPATH"/venvs/"$1" ]; then
         deactivate
@@ -198,8 +185,7 @@ rmdev ()
 . ~/.dev-completion.bash
 
 # Open code workspace in this folder or the one above
-codew ()
-{
+codew () {
     myarray=(`find ./ -maxdepth 1 -name "*.code-workspace"`)
     if [ ${#myarray[@]} -eq 0 ]; then
         myarray=(`find ../ -maxdepth 1 -name "*.code-workspace"`)
@@ -210,8 +196,7 @@ codew ()
 alias cw='codew'
 
 # Open workspace in zed, from any place in the workspace
-zedw ()
-{
+zedw () {
     if [[ $PWD/ =~ (.*/workspaces/[^/]*).*/ ]]; then
         echo ${BASH_REMATCH[1]}
         zed ${BASH_REMATCH[1]}
@@ -237,8 +222,7 @@ export GPG_TTY=$(tty)
 if [ -f ~/.git_aliases ]; then
     . ~/.git_aliases
 fi
-gh ()
-{
+gh () {
     if [ -f ~/.git_aliases ]; then
         cat ~/.git_aliases
     else
@@ -254,8 +238,7 @@ fi
 
 alias rrc='. ~/.bashrc;echo "Reloaded ~/.bashrc"'
 
-mvold()
-{
+mvold() {
     # Rename a file or folder by appending the current date & time.
     if [ "$1" ]; then
         # ${1%/} strips a trailing / from $1.
@@ -265,8 +248,7 @@ mvold()
     fi
 }
 
-mvbak()
-{
+mvbak() {
     # Add or remove .bak from a file or folder.
     if [ "$1" ]; then
         # ${1%/} strips a trailing / from $1.
@@ -284,8 +266,7 @@ mvbak()
 
 alias n.='nautilus --new-window . > /dev/null 2>&1'
 
-wsn()
-{
+wsn() {
     ~/.local/workspace_name.py "$@"
 }
 
@@ -304,8 +285,7 @@ wsn()
 # notify-action "Message" "Done with command on workspace \"$WSN\"" "$WSI"
 
 
-notify-action()
-{
+notify-action() {
     # Call notify-send with click action to return to calling workspace.
     # Needs 3 arguments, message, app-name and workspace index.
     _notify()
@@ -321,8 +301,7 @@ notify-action()
     (_notify "$@" &)
 }
 
-getgerrithook()
-{
+getgerrithook() {
     # cd into the submodule that you want and run this command
     mkdir -p `git rev-parse --git-dir`/hooks/ && curl -fLo `git rev-parse --git-dir`/hooks/commit-msg ...add gerrit instance here.../tools/hooks/commit-msg && chmod +x `git rev-parse --git-dir`/hooks/commit-msg
 }
