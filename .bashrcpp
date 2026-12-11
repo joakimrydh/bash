@@ -282,6 +282,8 @@ mvbak()
     fi
 }
 
+alias n.='nautilus -new-window .'
+
 wsn()
 {
     ~/.local/workspace_name.py "$@"
