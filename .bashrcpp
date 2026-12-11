@@ -282,7 +282,7 @@ mvbak()
     fi
 }
 
-alias n.='nautilus -new-window .'
+alias n.='nautilus --new-window . > /dev/null 2>&1'
 
 wsn()
 {
